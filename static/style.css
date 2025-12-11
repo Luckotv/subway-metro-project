@@ -1,0 +1,164 @@
+/* 1. ESTILO DO CONTÊINER PAI */
+#container-principal {
+    display: flex; /* Habilita o layout lado a lado */
+    flex-direction: row; /* Garante que os itens fiquem na horizontal */
+    width: 100%;
+    /* Opcional: Alinha os itens ao topo */
+    align-items: flex-start; 
+    
+}
+
+/* Seu style.css */
+
+/* Ajusta o tamanho da caixa de texto, se necessário */
+#texto {
+    /* Mantém a largura de 30% ou o valor que você definiu */
+    width: 30%; 
+    padding: 30px; 
+    box-sizing: border-box; 
+}
+
+/* 1. Diminui o Título Principal */
+.cabeça{
+    /* Reduz o título, por exemplo, para 1.5em (padrão é 2em) */
+    font-size: 1.5em; 
+    margin-top: 5px; 
+    margin-bottom: 10px;
+    color: whitesmoke; 
+}
+
+/* 2. Diminui o Corpo do Texto (Parágrafos e Listas) */
+#texto p, #texto ul, #texto li {
+    /* Reduz o tamanho da fonte para todo o conteúdo, tornando-o pequeno */
+    font-size: 0.7em; /* 0.8em é 80% do tamanho padrão */
+    
+    /* Opcional: Torna o espaçamento das linhas mais apertado */
+    line-height: 1.2; 
+    
+    /* Reduz o espaço entre parágrafos */
+    margin-top: 3px; 
+    margin-bottom: 3px;
+    color: white; 
+}
+/* 3. ESTILO DO MAPA */
+#map {
+    /* Ocupa o restante da largura (60%) */
+    width: 60%;
+    /* Altura continua crucial */
+    height: 500px; 
+}
+/* Garanta que o corpo da página não tenha margens excessivas */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #262626;
+}
+/* Definição do bloco de cor (Swatch) */
+.cor-swatch {
+    display: inline-block; /* Permite definir largura e altura */
+    width: 5px;
+    height: 5px;
+    border-radius: 50%; /* Faz com que o quadrado vire uma bolha (círculo) */
+    margin-right: 8px; /* Espaçamento entre a bolha e o texto */
+    vertical-align: middle; /* Alinha o círculo verticalmente com o texto */
+    border: 1px solid #333; /* Adiciona uma borda sutil */
+}
+
+a{
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+a:hover{
+    opacity: 0.7;
+}
+.logo{
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-style: italic;
+}
+.navbar{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background-color: #530300;
+    height: 8vh;
+    font-style: oblique;
+}
+.nav-list{
+    list-style: none;
+    display: flex;
+    margin-right: 20px;
+    letter-spacing: 3px;
+}
+#linha1t, #linha2t, #linha3t {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid black;
+    color: rgb(0, 0, 0);
+    font-family:sans-serif;
+    
+}
+#linha1t{
+    background-color: #FF6600; /* Cor Laranja da Linha 1 */
+}
+#linha2t{
+    background-color: #00AA00; /* Cor Verde da Linha 2 */
+}
+#linha3t{
+    background-color: #FFCC00; /* Cor Amarela da Linha 4 */
+}
+
+#botao_1, #botao_2, #botao_3 {
+    margin-top: 20px;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+#botao_1:hover, #botao_2:hover, #botao_3:hover {
+    transition: 0.3s;
+    opacity: 0.5;
+}
+#botoes {
+    /* 1. Habilita o Flexbox */
+    display: flex;
+    
+    /* 2. Centraliza os itens horizontalmente (ao longo do eixo principal) */
+    justify-content: center;
+    
+    /* 3. Define a direção do Flex (se for para centralizar botões lado a lado) */
+    flex-direction: row; 
+    
+    /* Se os botões estiverem empilhados verticalmente, use: */
+    /* flex-direction: column; */
+    /* align-items: center; */
+    
+    /* Garanta que o contêiner ocupe a largura total de sua seção */
+    width: 100%; 
+    padding: 10px 0;
+}
+#botao_1{
+    background-color: #FF6600; /* Cor Laranja da Linha 1 */
+    margin: 10px;
+}
+#botao_2{
+    background-color: #00AA00; /* Cor Verde da Linha 2 */
+    margin: 10px;
+}
+#botao_3{
+    background-color: #FFCC00; /* Cor Amarela da Linha 4 */
+    margin: 10px;
+}
+li{
+    margin-left: 20px;
+}
+br{
+    margin-top: 10px;
+}
+#biblio1{
+    color: lightblue;
+}

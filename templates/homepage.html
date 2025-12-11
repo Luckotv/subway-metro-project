@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu Mapa Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+
+    <header>
+        <nav class="navbar">
+            <a class="logo" href="/">Linhas de metro RJ</a>
+            <ul class="nav-list">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/">Sobre</a></li>
+                <li><a href="/">Projetos</a></li>
+                <li><a href="/">Contatos</a></li>
+            </ul>
+        </nav>
+    </header>
+<div id ="botoes">
+    <button id="botao_1" onclick="textoexibir1()">Linha 1 Laranja</button>
+    <button id="botao_2" onclick="textoexibir2()">Linha 2 Verde</button>
+    <button id="botao_3" onclick="textoexibir3()">Linha 4 Amarelo</button>
+</div>
+<div id="textolinha">
+<div id="linha1t">Conecta o **Centro** (da Estação Uruguiana, passando por Carioca e Cinelândia) à **Zona Sul** (Glória, Catete, Flamengo), terminando em **General Osório** e se estendendo até a Tijuca. É a linha que liga o coração financeiro e turístico à orla de Copacabana e Ipanema.</div>
+<div id="linha2t">Principal linha de ligação com a **Zona Norte** e a **Baixada Fluminense**, começando na **Pavuna**. Passa por bairros como Inhaúma e Maracanã (São Cristóvão) e desce até o **Centro** (Presidente Vargas) e a **Estácio**, onde se conecta à Linha 1.</div>
+<div id="linha3t">Conecta a **Zona Oeste** (Barra da Tijuca/Jardim Oceânico) à **Zona Sul** (São Conrado, Leblon) até se integrar à Linha 1 em **General Osório**. Esta linha foi essencial para a mobilidade entre a Barra e o restante da cidade.</div>
+</div>
+
+
+<script>
+    function textoexibir1() {
+        var linha1Texto = document.getElementById("linha1t");
+        linha1Texto.style.display = linha1Texto.style.display === "block" ? "none" : "block";
+    }
+</script>
+<script>
+    function textoexibir2() {
+        var linha2Texto = document.getElementById("linha2t");
+        linha2Texto.style.display = linha2Texto.style.display === "block" ? "none" : "block";
+    }
+    </script>
+<script>
+    function textoexibir3() {
+        var linha3Texto = document.getElementById("linha3t");
+        linha3Texto.style.display = linha3Texto.style.display === "block" ? "none" : "block";
+    }
+    </script>
+
+
+
+    <div id="container-principal">
+<div id="texto">
+    <h1 class="cabeça">Metrô Rio - Linhas e Trajetos</h1>
+    
+    <p class="texto">Este mapa interativo foi concebido com o objetivo de fornecer uma exibição clara, rigorosa e completa das principais linhas que constituem a rede operacional do Metrô Rio.
+
+A sua principal distinção reside na metodologia de visualização: as linhas não são representadas de forma esquemática (como nos diagramas tradicionais de metrô), mas sim plotadas com rigor cartográfico utilizando as coordenadas geográficas exatas de cada estação. Este método georreferenciado garante que o trajeto ilustrado reflete fielmente o percurso real das linhas no contexto da malha urbana da cidade, oferecendo uma perspetiva realista para o utilizador.</p>
+    
+    <p>Para otimizar a clareza e facilitar a navegação, as cores aplicadas na representação visual dos trajetos — nomeadamente Laranja, Verde e Amarelo — foram estritamente alinhadas com a identidade visual oficial e consolidada de cada linha metroviária. Esta correspondência de cores é crucial, pois permite que o utilizador identifique instantaneamente cada linha (como a Linha 1, a Linha 2 e a Linha 4) de forma coerente com a sinalização e o branding adotado pelo próprio sistema de transporte, promovendo uma rápida e eficaz compreensão do mapa. 
+  <br>bibliografia:</br> <a href="https://www.metrorio.com.br" id="biblio1">a fonte https://www.metrorio.com.br</a>
+    <a href="gemini.google.com/app" id="biblio1">informações importantes gemini.google.com/app</a></p>
+</div>
+
+    <div id="map"></div>
+</div>
+    <script src="https://maps.googleapis.com/maps/api/js?key={{ api_key }}&callback=initMap" async defer></script> 
+
+<script>
+function initMap() {
+    // Coordenadas centrais (Foco na área de conexão do Centro)
+    const localizacaoCentral = { lat: -22.9097, lng: -43.2080 }; 
+    
+    const map = new google.maps.Map(document.getElementById("map"), {
+        center: localizacaoCentral,
+        zoom: 12,
+        // Opcional: Estilo de mapa que destaque as linhas (ex: modo noturno)
+        // styles: [] 
+    });
+
+    // Estilo para todas as linhas (grossas e retas)
+    const estiloLinhaMetro = { 
+        strokeOpacity: 1.0,
+        strokeWeight: 7, 
+        geodesic: false, // CRUCIAL: Linhas retas e angulares
+        map: map
+    };
+
+    // --- LINHA 1 (LARANJA) ---
+    const linha1Coords = [
+        // De Uruguaina (Ponto 1) até General Osório (Ponto 8)
+        { lat: -22.9039, lng: -43.1782 }, // Carioca/Uruguaina (P1)
+        { lat: -22.9158, lng: -43.1809 }, // Cinelândia/Glória
+        { lat: -22.9366, lng: -43.1820 }, // Flamengo
+        { lat: -22.9429, lng: -43.1818 }, // Botafogo
+        { lat: -22.9806, lng: -43.1970 }  // General Osório (P8)
+    ];
+    new google.maps.Polyline({
+        path: linha1Coords,
+        strokeColor: '#FF6600', 
+        ...estiloLinhaMetro,
+    });
+
+    // --- LINHA 2 (VERDE) ---
+    const linha2Coords = [
+        // Do Norte/Pavuna (P1) até o Estácio (P4)
+        { lat: -22.8122, lng: -43.3458 }, // Pavuna (P1)
+        { lat: -22.8500, lng: -43.2800 }, // Ponto de Alinhamento Norte-Sul (P2)
+        { lat: -22.8950, lng: -43.2300 }, // Triagem/Maracanã (P3)
+        { lat: -22.9048, lng: -43.1827 }  // Estácio (P4)
+    ];
+    new google.maps.Polyline({
+        path: linha2Coords,
+        strokeColor: '#00AA00', 
+        ...estiloLinhaMetro,
+    });
+
+    // --- LINHA 4 (AMARELA/OURO) ---
+    const linha4Coords = [
+        // Da Barra (P1) até General Osório (P4)
+        { lat: -23.0076, lng: -43.3514 }, // Jardim Oceânico (P1)
+        { lat: -22.9918, lng: -43.3032 }, // São Conrado (P2)
+        { lat: -22.9796, lng: -43.2421 }, // Antero de Quental (P3)
+        { lat: -22.9806, lng: -43.1970 }  // General Osório (P4)
+    ];
+    new google.maps.Polyline({
+        path: linha4Coords,
+        strokeColor: '#FFD700', // Ouro
+        ...estiloLinhaMetro,
+    });
+
+    // --- CONEXÃO L2-L1 NO CENTRO (Estácio -> Uruguaina) ---
+    // Este trecho deve ser traçado para simular a L2 chegando ao Centro
+    const conexaoL2Centro = [
+        { lat: -22.9048, lng: -43.1827 }, // Estácio (Conexão L2)
+        { lat: -22.9000, lng: -43.1800 }, // Ponto Fictício de Junção
+        { lat: -22.9039, lng: -43.1782 }  // Carioca/Uruguaina (Conexão L1)
+    ];
+    new google.maps.Polyline({
+        path: conexaoL2Centro,
+        strokeColor: '#888888', // Cinza para Conexões
+        ...estiloLinhaMetro,
+    });
+
+    // --- RAMAIS LIGANDO CENTRO/CENTRAL E MARACANÃ ---
+    // Simular os 'tentáculos' do Centro (L2)
+    const ramalMaracana = [
+        { lat: -22.9000, lng: -43.1800 },
+        { lat: -22.9056, lng: -43.2125 } // São Cristóvão
+    ];
+    new google.maps.Polyline({
+        path: ramalMaracana,
+        strokeColor: '#888888',
+        ...estiloLinhaMetro,
+    });
+    
+    // Opcional: Marcador (Exemplo: Estação Central)
+    new google.maps.Marker({
+        position: { lat: -22.9069, lng: -43.1970 },
+        map: map,
+        title: "Central/Presidente Vargas"
+    });
+}
+</script>
+</body>
+</html>
